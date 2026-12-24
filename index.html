@@ -1,433 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10052e">
-<title>SAHU SATYAM | All In One Digital World</title>
-
+<title>SAHUX WORLD | Sahu Satyam</title>
 <style>
-:root{
- --purple:#8b2cff;
- --blue:#00d9ff;
- --gold:#ffd84d;
- --bg:#090622;
- --panel:#15103c;
- --white:#ffffff;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- font-family:Arial,sans-serif;
- color:white;
- background:
- radial-gradient(ellipse at 15% 15%,#351078 0,transparent 40%),
- radial-gradient(ellipse at 90% 30%,#073b83 0,transparent 40%),
- linear-gradient(135deg,#090622,#160b40,#071b42);
- background-attachment:fixed;
- overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-header{
- padding:18px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:15px;
- background:rgba(12,5,38,.8);
- border-bottom:1px solid #863cff;
- box-shadow:0 0 20px #6524ff55;
-}
-.logo{
- font-size:23px;
- font-weight:900;
- color:#ffd84d;
- text-shadow:0 0 15px #ffba00;
-}
-.logo small{display:block;font-size:10px;color:white;letter-spacing:2px}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{font-size:14px;color:white}
-nav a:hover{color:#00d9ff}
-.hero{
- min-height:490px;
- display:flex;
- align-items:center;
- justify-content:space-around;
- gap:30px;
- padding:65px 7%;
- flex-wrap:wrap;
- background:linear-gradient(120deg,#16073c99,#05265b99);
-}
-.hero-text{max-width:540px}
-.tag{color:#00eaff;font-weight:bold;letter-spacing:2px}
-.hero h1{
- font-size:clamp(35px,6vw,65px);
- line-height:1.1;
- margin:18px 0;
- text-shadow:0 0 22px #782aff;
-}
-.hero h1 span{color:#ffd84d}
-.hero p{font-size:17px;line-height:1.8;color:#e3dcff}
-.hero-img{
- width:260px;height:320px;
- border-radius:25px;
- border:3px solid #9d50ff;
- box-shadow:0 0 35px #773bff;
- object-fit:cover;
-}
-.btn{
- display:inline-block;
- margin-top:20px;
- padding:13px 24px;
- border:0;
- border-radius:30px;
- background:linear-gradient(90deg,#9a32ff,#126cff);
- color:white;
- font-weight:bold;
- cursor:pointer;
- box-shadow:0 0 18px #7c35ff;
-}
-.btn:hover{transform:translateY(-3px)}
-section{padding:65px 6%;scroll-margin-top:20px}
-.section-title{
- text-align:center;
- color:#ffd84d;
- font-size:30px;
- margin-bottom:35px;
- text-shadow:0 0 15px #8d3cff;
-}
-.about{
- display:grid;
- grid-template-columns:1fr 1fr;
- align-items:center;
- gap:35px;
-}
-.about p{line-height:1.9;color:#ddd}
-.photo-grid{
- display:flex;gap:15px;justify-content:center;flex-wrap:wrap;
-}
-.photo-grid img{
- width:145px;height:180px;object-fit:cover;
- border:2px solid #00d9ff;
- border-radius:16px;
- box-shadow:0 0 20px #167dff;
-}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.card{
- padding:25px;
- text-align:center;
- border:1px solid #783dff;
- border-radius:18px;
- background:linear-gradient(145deg,#21124d,#101b46);
- box-shadow:0 0 17px #6928ff44;
-}
-.card:hover{
- transform:translateY(-5px);
- box-shadow:0 0 25px #793bff;
-}
-.card .emoji{font-size:35px}
-.card h3{color:#00dcff;margin:13px 0}
-.card p{color:#d4ccee;line-height:1.6;font-size:14px}
-.toolbox{
- margin-top:15px;
-}
-input,textarea{
- width:100%;
- padding:12px;
- margin:7px 0;
- border-radius:9px;
- border:1px solid #8752ff;
- background:#090c2b;
- color:white;
- font-size:15px;
-}
-textarea{resize:vertical}
-.output{color:#ffd84d;margin-top:12px;overflow-wrap:anywhere}
-.toolbox .btn{margin:5px 2px}
-.services{margin-top:20px}
-.contact{text-align:center}
-.contact p{color:#ddd;line-height:1.8}
-.socials{
- display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
-}
-footer{
- text-align:center;
- padding:30px 15px;
- background:#0a0625;
- border-top:1px solid #853cff;
- color:#bbb;
- line-height:2;
-}
-@media(max-width:650px){
- header{justify-content:center;text-align:center}
- nav{justify-content:center;gap:13px}
- .hero{text-align:center;padding:45px 5%}
- .hero-img{width:220px;height:260px}
- .about{grid-template-columns:1fr;text-align:center}
- section{padding:48px 5%}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#e0e7ff,#f5eaff);color:#202044}
+header{padding:25px 15px;text-align:center;background:linear-gradient(120deg,#6545e8,#168bdc);color:white}
+header h1{font-size:30px}
+header p{margin-top:8px}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:15px;background:white;position:sticky;top:0}
+nav a{color:#5140c9;text-decoration:none;font-weight:bold}
+section{padding:30px 16px;max-width:1000px;margin:auto}
+.hero{text-align:center}
+.hero h2{font-size:28px;color:#5541d5;margin:15px 0}
+.photos{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:20px 0}
+.photos img{width:145px;height:165px;object-fit:cover;border-radius:18px;border:4px solid white;box-shadow:0 5px 18px #7775}
+.btn{display:inline-block;background:linear-gradient(120deg,#6545e8,#168bdc);color:white;padding:12px 22px;border-radius:25px;text-decoration:none;margin:12px 5px;border:0;cursor:pointer}
+h2.title{text-align:center;color:#5541d5;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:17px;box-shadow:0 5px 20px #5750a022}
+.card h3{color:#5140c9;margin-bottom:12px}
+input,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ccd0ee;border-radius:9px}
+.result{margin-top:10px;overflow-wrap:anywhere;color:#5140c9;font-weight:bold}
+footer{text-align:center;padding:25px;background:#5140c9;color:white;margin-top:25px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">
-  👑 SAHU SATYAM
-  <small>ALL IN ONE DIGITAL WORLD</small>
- </div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#tools">Tools</a>
-  <a href="#services">Services</a>
-  <a href="#contact">Contact</a>
- </nav>
+<h1>🌐 SAHUX WORLD</h1>
+<p>SAHU SATYAM – ALL IN ONE DIGITAL WORLD</p>
 </header>
 
-<!-- HOME -->
-<div class="hero" id="home">
- <div class="hero-text">
-  <div class="tag">👑 WELCOME TO</div>
-  <h1>SAHU <span>SATYAM</span></h1>
-  <h2 style="color:#ffd84d">All in One Digital World</h2>
-  <p>आपकी अपनी Digital दुनिया में स्वागत है। यहाँ आपको मिलेंगे आसान और उपयोगी Digital Tools.</p>
-  <a href="#tools" class="btn">Explore Tools →</a>
- </div>
- <img class="hero-img" src="photo1.jpg" alt="Sahu Satyam">
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#tools">Tools</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome To Sahux World</h2>
+<p>आपकी अपनी Digital दुनिया – एक ही जगह कई उपयोगी टूल्स!</p>
+<div class="photos">
+<img src="owner-photo-1.jpg" alt="Sahu Satyam Photo 1">
+<img src="owner-photo-2.jpg" alt="Sahu Satyam Photo 2">
+</div>
+<a class="btn" href="https://www.instagram.com/alone_sahu_satyam_/" target="_blank">📸 Follow Instagram</a>
+</section>
+
+<section id="about">
+<h2 class="title">About Me</h2>
+<div class="card">
+<h3>नमस्ते! मैं साहु सत्यम हूँ।</h3>
+<p>SAHUX WORLD मेरी डिजिटल वेबसाइट है। यहाँ आपको रोजमर्रा के काम आने वाले आसान और उपयोगी ऑनलाइन टूल्स मिलेंगे।</p>
+</div>
+</section>
+
+<section id="tools">
+<h2 class="title">🛠️ All In One Tools</h2>
+<div class="grid">
+
+<div class="card">
+<h3>🧮 Calculator</h3>
+<input id="calc" placeholder="जैसे 25+10*2">
+<button class="btn" onclick="calculate()">Calculate</button>
+<div class="result" id="calcResult"></div>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
- <h2 class="section-title">ABOUT SAHU SATYAM</h2>
- <div class="about">
-  <div class="photo-grid">
-   <img src="photo1.jpg" alt="Satyam Photo 1">
-   <img src="photo2.jpg" alt="Satyam Photo 2">
-  </div>
-  <div>
-   <h2 style="color:#00d9ff;margin-bottom:15px">Hello Everyone! 👋</h2>
-   <p>Welcome to my official digital website.</p>
-   <p>यहाँ आपको कई आसान और उपयोगी Digital Tools एक ही जगह पर मिलेंगे।</p>
-   <a class="btn" href="https://www.instagram.com/alone_sahu_satyam_/" target="_blank" rel="noopener">📸 Follow on Instagram</a>
-  </div>
- </div>
+<div class="card">
+<h3>📝 Word Counter</h3>
+<textarea id="words" placeholder="अपना टेक्स्ट लिखें..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
+</div>
+
+<div class="card">
+<h3>🔠 Text Converter</h3>
+<input id="convertText" placeholder="अपना टेक्स्ट लिखें">
+<button class="btn" onclick="convert('upper')">UPPERCASE</button>
+<button class="btn" onclick="convert('lower')">lowercase</button>
+<div class="result" id="convertResult"></div>
+</div>
+
+<div class="card">
+<h3>📋 Copy Text</h3>
+<textarea id="copyText" placeholder="कॉपी करने के लिए टेक्स्ट लिखें"></textarea>
+<button class="btn" onclick="copyText()">Copy</button>
+<div class="result" id="copyResult"></div>
+</div>
+
+<div class="card">
+<h3>🔗 Website Opener</h3>
+<input id="websiteLink" placeholder="https://example.com">
+<button class="btn" onclick="openWebsite()">Open Website</button>
+</div>
+
+<div class="card">
+<h3>📅 Date & Time</h3>
+<div class="result" id="clock"></div>
+</div>
+
+</div>
 </section>
 
-<!-- TOOLS -->
-<section id="tools">
- <h2 class="section-title">OUR DIGITAL TOOLS</h2>
- <div class="cards">
-
-  <div class="card">
-   <div class="emoji">🧮</div>
-   <h3>Calculator</h3>
-   <p>आसान गणना करें।</p>
-   <div class="toolbox">
-    <input id="calcInput" placeholder="जैसे 25+10*2">
-    <button class="btn" onclick="calculate()">Calculate</button>
-    <div class="output" id="calcOutput"></div>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="emoji">📝</div>
-   <h3>Word Counter</h3>
-   <p>अपने Text के शब्द और अक्षर गिनें।</p>
-   <div class="toolbox">
-    <textarea id="wordInput" rows="3" placeholder="अपना Text लिखें..." oninput="countWords()"></textarea>
-    <div class="output" id="wordOutput">Words: 0 | Characters: 0</div>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="emoji">🔠</div>
-   <h3>Text Converter</h3>
-   <p>Text को बड़े या छोटे अक्षरों में बदलें।</p>
-   <div class="toolbox">
-    <textarea id="textInput" rows="3" placeholder="अपना Text लिखें..."></textarea>
-    <button class="btn" onclick="convertText('upper')">UPPERCASE</button>
-    <button class="btn" onclick="convertText('lower')">lowercase</button>
-    <div class="output" id="textOutput"></div>
-    <button class="btn" onclick="copyText('textOutput')">Copy Text</button>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="emoji">🔗</div>
-   <h3>Link Opener</h3>
-   <p>वेबसाइट का लिंक खोलें।</p>
-   <div class="toolbox">
-    <input id="linkInput" placeholder="https://example.com">
-    <button class="btn" onclick="openLink()">Open Link</button>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="emoji">📋</div>
-   <h3>Text Copy Tool</h3>
-   <p>अपना Text आसानी से Copy करें।</p>
-   <div class="toolbox">
-    <textarea id="copyInput" rows="3" placeholder="Text लिखें..."></textarea>
-    <button class="btn" onclick="copyInputText()">Copy Now</button>
-    <div class="output" id="copyOutput"></div>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="emoji">📅</div>
-   <h3>Today's Date</h3>
-   <p>आज की तारीख और समय देखें।</p>
-   <div class="output" id="dateOutput"></div>
-  </div>
-
- </div>
-</section>
-
-<!-- SERVICES -->
 <section id="services">
- <h2 class="section-title">OUR SERVICES</h2>
- <div class="cards">
-  <div class="card">
-   <div class="emoji">🌐</div>
-   <h3>Digital World</h3>
-   <p>एक ही जगह पर उपयोगी डिजिटल सुविधाएँ।</p>
-  </div>
-  <div class="card">
-   <div class="emoji">📱</div>
-   <h3>Social Media</h3>
-   <p>हमारे सोशल मीडिया अपडेट्स से जुड़े रहें।</p>
-  </div>
-  <div class="card">
-   <div class="emoji">✨</div>
-   <h3>Easy Tools</h3>
-   <p>रोजमर्रा के कामों के लिए आसान टूल्स।</p>
-  </div>
- </div>
+<h2 class="title">Our Services</h2>
+<div class="grid">
+<div class="card"><h3>Online Tools</h3><p>आसान और उपयोगी डिजिटल टूल्स।</p></div>
+<div class="card"><h3>Social Media</h3><p>Instagram और सोशल मीडिया से जुड़ी जानकारी।</p></div>
+<div class="card"><h3>Digital World</h3><p>एक ही वेबसाइट पर कई सुविधाएँ।</p></div>
+</div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
- <h2 class="section-title">CONTACT US</h2>
- <div class="contact">
-  <p>हमारे साथ Digital World में जुड़े रहें।</p>
-  <div class="socials">
-   <a class="btn" href="https://www.instagram.com/alone_sahu_satyam_/" target="_blank" rel="noopener">📸 Instagram</a>
-  </div>
- </div>
+<h2 class="title">Contact Me</h2>
+<div class="card">
+<p>Instagram पर मुझसे जुड़ें:</p>
+<a class="btn" href="https://www.instagram.com/alone_sahu_satyam_/" target="_blank">Contact on Instagram</a>
+</div>
 </section>
 
 <footer>
- <h3 style="color:#ffd84d">👑 SAHU SATYAM</h3>
- <p>ALL IN ONE DIGITAL WORLD</p>
- <p>© 2026 Sahu Satyam. All Rights Reserved.</p>
+<p>© 2026 SAHUX WORLD</p>
+<p>Made with ❤️ by Sahu Satyam</p>
 </footer>
 
 <script>
-// Calculator: safe arithmetic parser
 function calculate(){
- const input=document.getElementById("calcInput").value.trim();
- const output=document.getElementById("calcOutput");
- if(!input || !/^[0-9+\-*/().\s]+$/.test(input)){
-  output.textContent="कृपया सही गणित लिखें";
-  return;
- }
- try{
-  const tokens=input.match(/\d+(?:\.\d+)?|[()+\-*/]/g);
-  if(!tokens || tokens.join("")!==input.replace(/\s/g,"")) throw Error();
-  let i=0;
-  function factor(){
-   if(tokens[i]==="-"){i++;return -factor();}
-   if(tokens[i]==="+"){i++;return factor();}
-   if(tokens[i]==="("){
-    i++;let v=expression();
-    if(tokens[i++]!==")")throw Error();
-    return v;
-   }
-   let n=Number(tokens[i++]);
-   if(!Number.isFinite(n))throw Error();
-   return n;
-  }
-  function term(){
-   let v=factor();
-   while(tokens[i]==="*"||tokens[i]==="/"){
-    let op=tokens[i++],n=factor();
-    v=op==="*"?v*n:v/n;
-   }
-   return v;
-  }
-  function expression(){
-   let v=term();
-   while(tokens[i]==="+"||tokens[i]==="-"){
-    let op=tokens[i++],n=term();
-    v=op==="+"?v+n:v-n;
-   }
-   return v;
-  }
-  let result=expression();
-  if(i!==tokens.length||!Number.isFinite(result))throw Error();
-  output.textContent="Answer: "+result;
- }catch(e){output.textContent="गलत गणना";}
+const v=document.getElementById('calc').value.trim();
+const out=document.getElementById('calcResult');
+if(!/^[0-9+\-*/().%\s]+$/.test(v)){out.textContent='कृपया सही गणित लिखें';return}
+try{
+const result=Function('"use strict";return ('+v+')')();
+out.textContent=Number.isFinite(result)?'Answer: '+result:'अमान्य गणना';
+}catch(e){out.textContent='कृपया सही गणित लिखें'}
 }
-
-// Word counter
 function countWords(){
- const text=document.getElementById("wordInput").value;
- const words=text.trim()?text.trim().split(/\s+/).length:0;
- document.getElementById("wordOutput").textContent=
- "Words: "+words+" | Characters: "+text.length;
+const t=document.getElementById('words').value.trim();
+const w=t?t.split(/\s+/).length:0;
+document.getElementById('wordResult').textContent='Words: '+w+' | Characters: '+document.getElementById('words').value.length;
 }
-
-// Text converter
-function convertText(type){
- const text=document.getElementById("textInput").value;
- document.getElementById("textOutput").textContent=
- type==="upper"?text.toUpperCase():text.toLowerCase();
+function convert(type){
+const t=document.getElementById('convertText').value;
+document.getElementById('convertResult').textContent=type==='upper'?t.toUpperCase():t.toLowerCase();
 }
-
-// Copy helper
-async function copyText(id){
- const text=document.getElementById(id).textContent;
- try{await navigator.clipboard.writeText(text);}
- catch(e){alert("Copy उपलब्ध नहीं है। Text को manually select करें।");}
+async function copyText(){
+const t=document.getElementById('copyText').value;
+try{
+await navigator.clipboard.writeText(t);
+document.getElementById('copyResult').textContent='Copied!';
+}catch(e){
+document.getElementById('copyResult').textContent='Copy उपलब्ध नहीं है। टेक्स्ट चुनकर कॉपी करें।';
 }
-async function copyInputText(){
- const text=document.getElementById("copyInput").value;
- try{
-  await navigator.clipboard.writeText(text);
-  document.getElementById("copyOutput").textContent="Copied successfully!";
- }catch(e){
-  document.getElementById("copyOutput").textContent="कृपया Text manually copy करें।";
- }
 }
-
-// Link opener
-function openLink(){
- let link=document.getElementById("linkInput").value.trim();
- if(!/^https?:\/\//i.test(link)){
-  alert("कृपया https:// से शुरू होने वाला सही लिंक लिखें।");
-  return;
- }
- try{
-  const url=new URL(link);
-  if(!["http:","https:"].includes(url.protocol))throw Error();
-  window.open(url.href,"_blank","noopener,noreferrer");
- }catch(e){alert("सही लिंक डालें।");}
+function openWebsite(){
+let u=document.getElementById('websiteLink').value.trim();
+if(!u)return;
+if(!/^https?:\/\//i.test(u))u='https://'+u;
+try{const url=new URL(u);if(!['http:','https:'].includes(url.protocol))return;window.open(url.href,'_blank','noopener');}catch(e){}
 }
-
-// Date and time
-function showDate(){
- document.getElementById("dateOutput").textContent=
- new Date().toLocaleString("hi-IN");
+function updateClock(){
+document.getElementById('clock').textContent=new Date().toLocaleString('hi-IN');
 }
-showDate();
-setInterval(showDate,1000);
+updateClock();
+setInterval(updateClock,1000);
 </script>
 
 </body>
