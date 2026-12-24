@@ -31,7 +31,7 @@ hr{border:0;border-top:1px solid #eee;margin:16px 0}footer{text-align:center;pad
 <body>
 <header><h1>🌐 SAHUX WORLD</h1><p>SAHU SATYAM – ALL IN ONE DIGITAL WORLD</p></header>
 <nav>
-<a href="#home">Home</a><a href="#tools">All Tools</a><a href="#photo">Photo</a><a href="#social">Social</a><a href="#pdf">PDF</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#account">Login / Signup</a><a href="#tools">All Tools</a><a href="#photo">Photo</a><a href="#social">Social</a><a href="#pdf">PDF</a><a href="#about">About</a><a href="#contact">Contact</a>
 </nav>
 <section class="hero" id="home">
 <h2>Welcome To Sahux World</h2><p>आपकी अपनी डिजिटल दुनिया – कई उपयोगी टूल्स एक ही जगह!</p>
@@ -92,6 +92,14 @@ hr{border:0;border-top:1px solid #eee;margin:16px 0}footer{text-align:center;pad
 
 <section id="about"><h2 class="title">About Me</h2><div class="card"><h3>नमस्ते! मैं साहु सत्यम हूँ।</h3><p>SAHUX WORLD मेरी डिजिटल वेबसाइट है। यहाँ रोजमर्रा के काम आने वाले उपयोगी ऑनलाइन टूल्स एक जगह मिलेंगे।</p></div></section>
 <section id="contact"><h2 class="title">Contact</h2><div class="card"><p>Instagram पर जुड़ें:</p><a class="btn" href="https://www.instagram.com/alone_sahu_satyam_/" target="_blank" rel="noopener">Contact on Instagram</a></div></section>
+<section id="account"><h2 class="title">🔐 Login / Signup</h2><div class="card" style="max-width:520px;margin:auto">
+<p id="authStatus" class="result">अभी आप Login नहीं हैं।</p>
+<label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="अपना email लिखें">
+<label>Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर">
+<button id="signupBtn" type="button">Create Account</button><button id="loginBtn" type="button">Login</button><button id="logoutBtn" type="button" class="secondary" hidden>Logout</button>
+<p id="authMessage" class="hint" aria-live="polite">Email/Password से अकाउंट बनाएँ या Login करें।</p>
+<p class="hint">सुरक्षा: अपना पासवर्ड किसी के साथ साझा न करें। Admin अधिकार अभी किसी को नहीं दिए गए हैं।</p>
+</div></section>
 <footer><p>© 2026 SAHUX WORLD</p><p>Made with ❤️ by Sahu Satyam</p></footer><div id="toast"></div>
 
 <script>
@@ -134,9 +142,4 @@ function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(' '),li
 function downloadInvite(){downloadURL(el('inviteCanvas').toDataURL('image/png'),'sahux-invitation.png')}
 el('photoFile').addEventListener('change',()=>{let f=el('photoFile').files[0];if(!f)return;let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{loadedPhoto=im;el('photoPreview').src=u;el('imgWidth').value=im.width};im.src=u});
 function processPhoto(type){if(!loadedPhoto)return toast('पहले फोटो चुनें');let w=Math.max(1,Math.min(5000,+el('imgWidth').value||loadedPhoto.width)),h=Math.round(loadedPhoto.height*w/loadedPhoto.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(loadedPhoto,0,0,w,h);let q=Math.max(.1,Math.min(1,+el('imgQuality').value||.8));downloadURL(c.toDataURL(type,q),type==='image/png'?'sahux-photo.png':'sahux-photo.jpg');el('photoResult').textContent=`Done: ${w} × ${h}px`}
-async function mergePDF(){if(!window.PDFLib)return el('mergeResult').textContent='PDF library load नहीं हुई। इंटरनेट जाँचें।';let fs=[...el('mergeFiles').files];if(fs.length<2)return el('mergeResult').textContent='कम से कम 2 PDF चुनें';try{let out=await PDFLib.PDFDocument.create();for(let f of fs){let d=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=await out.copyPages(d,d.getPageIndices());pages.forEach(p=>out.addPage(p))}let b=await out.save();downloadURL(URL.createObjectURL(new Blob([b],{type:'application/pdf'})),'merged.pdf');el('mergeResult').textContent='PDF merge हो गई'}catch(e){el('mergeResult').textContent='PDF merge नहीं हो पाई। फाइल जाँचें।'}}
-async function splitPDF(){if(!window.PDFLib)return el('splitResult').textContent='PDF library load नहीं हुई';let f=el('splitFile').files[0],nums=el('pageNumbers').value.split(',').map(x=>parseInt(x.trim(),10)-1).filter(x=>Number.isInteger(x)&&x>=0);if(!f||!nums.length)return el('splitResult').textContent='PDF और page numbers चुनें';try{let src=await PDFLib.PDFDocument.load(await f.arrayBuffer()),out=await PDFLib.PDFDocument.create(),valid=nums.filter(x=>x<src.getPageCount());if(!valid.length)return el('splitResult').textContent='दिए गए page numbers मौजूद नहीं हैं';let pages=await out.copyPages(src,valid);pages.forEach(p=>out.addPage(p));let b=await out.save();downloadURL(URL.createObjectURL(new Blob([b],{type:'application/pdf'})),'extracted-pages.pdf');el('splitResult').textContent='Selected pages डाउनलोड हो गए'}catch(e){el('splitResult').textContent='PDF पढ़ने में समस्या हुई'}}
-async function pdfToImage(){let f=el('pdfImageFile').files[0];if(!f)return el('pdfImageResult').textContent='पहले PDF चुनें';if(!window.pdfjsLib)return el('pdfImageResult').textContent='PDF renderer load नहीं हुआ। इंटरनेट जाँचें।';try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=+el('pdfImagePage').value||1;if(n<1||n>doc.numPages)return el('pdfImageResult').textContent='इस PDF में यह पेज नहीं है';let page=await doc.getPage(n),viewport=page.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=viewport.width;c.height=viewport.height;await page.render({canvasContext:c.getContext('2d'),viewport}).promise;downloadURL(c.toDataURL('image/png'),'pdf-page-'+n+'.png');el('pdfImageResult').textContent='Page image डाउनलोड हो गई'}catch(e){el('pdfImageResult').textContent='PDF convert नहीं हो पाई'}}
-makeInvite();
-</script>
-</body></html>
+async function mergePDF(){if(!window.PDFLib)return el('mergeResult').textContent='PDF library load नहीं हुई। इंटरनेट जाँचें।';let fs=[...el('mergeFiles').files];if(fs.length<2)return el('mergeResult').textContent='कम से कम 2 PDF चुनें';try{let out=await PDFLib.PDFD
