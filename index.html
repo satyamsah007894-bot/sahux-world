@@ -31,7 +31,7 @@ hr{border:0;border-top:1px solid #eee;margin:16px 0}footer{text-align:center;pad
 <body>
 <header><h1>🌐 SAHUX WORLD</h1><p>SAHU SATYAM – ALL IN ONE DIGITAL WORLD</p></header>
 <nav>
-<a href="#home">Home</a><a href="#tools">All Tools</a><a href="#photo">Photo</a><a href="#social">Social</a><a href="#pdf">PDF</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#tools">All Tools</a><a href="#creative">Video & AI Prompts</a><a href="#photo">Photo</a><a href="#social">Social</a><a href="#pdf">PDF</a><a href="#about">About</a><a href="#contact">Contact</a>
 </nav>
 <section class="hero" id="home">
 <h2>Welcome To Sahux World</h2><p>आपकी अपनी डिजिटल दुनिया – कई उपयोगी टूल्स एक ही जगह!</p>
@@ -90,6 +90,44 @@ hr{border:0;border-top:1px solid #eee;margin:16px 0}footer{text-align:center;pad
 <p class="hint">PDF टूल्स आपके ब्राउज़र में काम करते हैं। PDF लाइब्रेरी लोड करने के लिए इंटरनेट आवश्यक है।</p>
 </div></section>
 
+
+<section id="creative" class="tool">
+<h2 class="title">🎬 Video Templates & AI Prompt Studio</h2>
+<div class="grid">
+ <div class="card">
+  <h3>🎞️ Ready Video Templates</h3>
+  <p class="hint">अपनी पसंद का वीडियो आइडिया चुनें और उसका कॉपी करने योग्य प्लान पाएँ।</p>
+  <select id="videoTemplate">
+   <option value="cinematic">Cinematic Intro</option><option value="travel">Travel / Beach Reel</option><option value="birthday">Birthday Celebration</option><option value="attitude">Stylish Attitude Reel</option><option value="devotional">Devotional Status</option><option value="friendship">Friendship Reel</option><option value="product">Product Promo</option><option value="photoMotion">Photo to Motion</option>
+  </select>
+  <button onclick="makeVideoTemplate()">Show Template</button><button class="secondary" onclick="copyCreative('videoTemplateResult')">Copy</button>
+  <div id="videoTemplateResult" class="result">यहाँ वीडियो टेम्पलेट दिखाई देगा।</div>
+ </div>
+ <div class="card">
+  <h3>🖼️ AI Photo Prompt Generator</h3>
+  <label>फोटो में क्या दिखाना है?</label><input id="photoSubject" placeholder="जैसे: एक लड़का, कपल नहीं, बाइक, प्रकृति">
+  <label>कपड़े / लुक</label><input id="photoOutfit" placeholder="जैसे: black jacket, sunglasses">
+  <label>लोकेशन / बैकग्राउंड</label><input id="photoPlace" placeholder="जैसे: सुंदर beach, शहर की सड़क">
+  <label>स्टाइल</label><select id="photoStyle"><option>Cinematic ultra realistic</option><option>Professional DSLR portrait</option><option>3D animated style</option><option>Royal poster style</option><option>Natural photography</option><option>Fantasy illustration</option></select>
+  <label>अनुपात</label><select id="photoRatio"><option>4:5 portrait</option><option>9:16 vertical</option><option>1:1 square</option><option>16:9 landscape</option></select>
+  <button onclick="generateCreativePrompt('photo')">Generate Photo Prompt</button><button class="secondary" onclick="copyCreative('photoPromptResult')">Copy</button>
+  <div id="photoPromptResult" class="result">अपनी जानकारी भरकर prompt बनाएँ।</div>
+ </div>
+ <div class="card">
+  <h3>🎥 AI Video Prompt Generator</h3>
+  <label>मुख्य किरदार / विषय</label><input id="videoSubject" placeholder="जैसे: reference photo वाला व्यक्ति">
+  <label>कपड़े / लुक</label><input id="videoOutfit" placeholder="जैसे: black shirt, black pants">
+  <label>लोकेशन</label><input id="videoPlace" placeholder="जैसे: beach पर sunset">
+  <label>एक्शन / मूवमेंट</label><input id="videoAction" placeholder="जैसे: camera की तरफ धीरे चलना">
+  <label>वीडियो स्टाइल</label><select id="videoStyle"><option>Cinematic realistic, smooth camera movement</option><option>Slow motion DSLR look</option><option>Travel vlog style</option><option>3D animation</option><option>Professional advertisement</option></select>
+  <label>वीडियो अवधि</label><select id="videoDuration"><option>8 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option></select>
+  <button onclick="generateCreativePrompt('video')">Generate Video Prompt</button><button class="secondary" onclick="copyCreative('videoPromptResult')">Copy</button>
+  <div id="videoPromptResult" class="result">अपनी जानकारी भरकर prompt बनाएँ।</div>
+ </div>
+</div>
+<p class="hint">नोट: यह टूल AI photo/video बनाने के लिए prompt लिखता है। असली फोटो या वीडियो बनाने के लिए prompt को किसी AI creation ऐप में डालें।</p>
+</section>
+
 <section id="adminPublished" style="display:none"><div id="publicServices" class="card" style="display:none"><h2 class="title">Services</h2><div id="servicesPublic" class="grid"></div></div><div id="publicOffers" class="card" style="display:none;margin-top:16px"><h2 class="title">Offers</h2><div id="offersPublic" class="grid"></div></div></section>
 
 <section id="about"><h2 class="title">About Me</h2><div class="card"><h3>नमस्ते! मैं साहु सत्यम हूँ।</h3><p>SAHUX WORLD मेरी डिजिटल वेबसाइट है। यहाँ रोजमर्रा के काम आने वाले उपयोगी ऑनलाइन टूल्स एक जगह मिलेंगे।</p></div></section>
@@ -127,13 +165,4 @@ function makePassword(){let n=Math.max(6,Math.min(40,+el('passLength').value||12
 async function copyPassword(){if(!generatedPassword)return toast('पहले password बनाएं');try{await navigator.clipboard.writeText(generatedPassword);toast('Password copied')}catch(e){toast('Password select करके copy करें')}}
 function saveNotes(){try{localStorage.setItem('sahuxNotes',el('notes').value);toast('Notes saved')}catch(e){toast('इस ब्राउज़र में सेव नहीं हो पाया')}}
 function loadNotes(){el('notes').value=localStorage.getItem('sahuxNotes')||''}
-function makeQR(){let v=el('qrText').value.trim();if(!v)return toast('पहले टेक्स्ट या लिंक डालें');if(!window.QRCode)return toast('QR लाइब्रेरी लोड नहीं हुई, इंटरनेट जाँचें');el('qrOutput').innerHTML='';new QRCode(el('qrOutput'),{text:v,width:210,height:210,correctLevel:QRCode.CorrectLevel.H})}
-function generateProfileQR(){el('qrText').value='https://www.instagram.com/alone_sahu_satyam_/';makeQR();setTimeout(()=>{el('profileQR').innerHTML=el('qrOutput').innerHTML},250)}
-function downloadQR(){let c=el('qrOutput').querySelector('canvas'),im=el('qrOutput').querySelector('img'),url=c?c.toDataURL('image/png'):im?.src;if(!url)return toast('पहले QR बनाएं');downloadURL(url,'sahux-qr.png')}
-function downloadURL(u,n){let a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove()}
-function makeInvite(){let c=el('inviteCanvas'),ctx=c.getContext('2d'),g=ctx.createLinearGradient(0,0,700,900);g.addColorStop(0,'#6047df');g.addColorStop(1,'#168bdc');ctx.fillStyle=g;ctx.fillRect(0,0,700,900);ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.strokeRect(28,28,644,844);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.fillText('YOU ARE INVITED',350,145);ctx.font='bold 48px Arial';ctx.fillText(el('eventType').value,350,270,590);ctx.font='bold 54px Arial';ctx.fillText(el('inviteName').value||'Your Name',350,390,590);ctx.font='28px Arial';ctx.fillText(el('inviteDate').value||'Date & Time',350,500,600);ctx.fillText(el('invitePlace').value||'Venue',350,570,600);ctx.font='25px Arial';wrapText(ctx,el('inviteMessage').value||'आप सादर आमंत्रित हैं',350,675,560,38);ctx.font='22px Arial';ctx.fillText('With Best Wishes ❤️',350,815)}
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='';for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+' ';y+=lineHeight}else line=test}ctx.fillText(line,x,y)}
-function downloadInvite(){downloadURL(el('inviteCanvas').toDataURL('image/png'),'sahux-invitation.png')}
-el('photoFile').addEventListener('change',()=>{let f=el('photoFile').files[0];if(!f)return;let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{loadedPhoto=im;el('photoPreview').src=u;el('imgWidth').value=im.width};im.src=u});
-function processPhoto(type){if(!loadedPhoto)return toast('पहले फोटो चुनें');let w=Math.max(1,Math.min(5000,+el('imgWidth').value||loadedPhoto.width)),h=Math.round(loadedPhoto.height*w/loadedPhoto.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(loadedPhoto,0,0,w,h);let q=Math.max(.1,Math.min(1,+el('imgQuality').value||.8));downloadURL(c.toDataURL(type,q),type==='image/png'?'sahux-photo.png':'sahux-photo.jpg');el('photoResult').textContent=`Done: ${w} × ${h}px`}
-async function mergePDF(){if(!window.PDFLib)return el('mergeResult').textContent='PDF library load नहीं हुई। इंटरनेट जाँचें।';let fs=[...el('mergeFiles').files];if(fs.length<2)return el('mergeResult').textContent='कम से कम 2 PDF चुनें';try{let out=await PDFLib.PDFDocument.create();for(let f of fs){let d=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=await out.copyPages(d,d.getPageIndices());pages.forEach(p=>out.addPage(p))}let b=await out.save();downloadURL(URL.createObjectURL(new Blob([b],{type:'application/pdf'})),'merged.pdf');el('mergeResult').textContent='PDF merge हो गई'}catch(e){el('mergeResult').textContent='PDF merge नहीं हो पाई। फाइल ज
+function makeQR(){let v=el('qrText').value.trim();if(!v)re
